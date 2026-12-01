@@ -203,6 +203,8 @@ body.no-chrome .palette-switch{display:none}
   .hero .inner{padding-bottom:clamp(30px,6vh,54px)}
   .hero p{max-width:34ch}
 }
+
+.notes .ba{margin-top:40px;padding-top:42px;border-top:1px dashed rgba(239,230,217,.22)}
 </style>
 </head>
 <body>
@@ -456,13 +458,28 @@ body.no-chrome .palette-switch{display:none}
       </div>
     </div>
 
-    <div class="proof">
-      <figure><img src="assets/pendant-before.webp" alt="Series 01 as photographed in the workshop"><figcaption>Series 01 — supplied</figcaption></figure>
-      <figure><img src="assets/pendant-hero.webp" alt="Series 01 as delivered for the catalogue"><figcaption>Series 01 — delivered</figcaption></figure>
-      <figure><img src="assets/sconce-before.webp" alt="Series 02 as photographed on site"><figcaption>Series 02 — supplied</figcaption></figure>
-      <figure><img src="assets/sconce-hero.webp" alt="Series 02 as delivered for the catalogue"><figcaption>Series 02 — delivered</figcaption></figure>
+    <div class="ba">
+      <div>
+        <div class="compare">
+          <img class="before" src="assets/pendant-before.webp" alt="Series 01 as photographed in the workshop">
+          <img class="after" src="assets/pendant-hero.webp" alt="Series 01 as delivered for the catalogue">
+          <div class="handle"></div>
+          <span class="lab l">Supplied</span><span class="lab r">Delivered</span>
+          <input type="range" min="0" max="100" value="52" aria-label="Compare supplied and delivered — Series 01">
+        </div>
+        <p class="cap">Series 01 — background replaced and light spill cleaned; the fixture itself is untouched. Drag the handle.</p>
+      </div>
+      <div>
+        <div class="compare">
+          <img class="before" src="assets/sconce-before.webp" alt="Series 02 as photographed on site">
+          <img class="after" src="assets/sconce-hero.webp" alt="Series 02 as delivered for the catalogue">
+          <div class="handle"></div>
+          <span class="lab l">Supplied</span><span class="lab r">Delivered</span>
+          <input type="range" min="0" max="100" value="52" aria-label="Compare supplied and delivered — Series 02">
+        </div>
+        <p class="cap">Series 02 — wallpaper removed, glass glow kept, finish colour matched to the physical brass sample. Drag the handle.</p>
+      </div>
     </div>
-    <p class="cap" style="max-width:92ch;margin-top:18px">Backgrounds, light spill and colour balance are corrected; the fixtures are not redrawn or re-rendered. Where a finish reads differently under workshop light it is matched to a physical sample rather than invented. The two pairs are shown side by side because the framing and camera angle differ between the supplied photographs.</p>
   </div>
 </section>
 
