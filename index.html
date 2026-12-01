@@ -120,13 +120,9 @@ details:last-of-type{border-bottom:1px solid var(--hair)}
 summary{cursor:pointer;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;list-style:none;display:flex;justify-content:space-between}
 summary::-webkit-details-marker{display:none}
 details p{font-size:13.5px;color:var(--muted);margin:12px 0 0}
-.phones{display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,5vw,64px);align-items:center}
-@media(max-width:820px){.phones{grid-template-columns:1fr}}
 .phone{width:340px;padding:11px;background:#22252a;border-radius:44px;box-shadow:0 26px 60px rgba(26,29,32,.22);position:relative}
 .phone .notch{position:absolute;top:16px;left:50%;transform:translateX(-50%);width:92px;height:20px;background:#22252a;border-radius:12px;z-index:5}
 .phone iframe,.phone img{width:318px;height:640px;border:0;border-radius:34px;background:var(--bone);display:block;object-fit:cover}
-.phone-note{max-width:44ch}
-.phone-note h2{font-size:clamp(24px,3vw,34px);margin-bottom:14px}
 .spec{background:var(--bone-2);border-top:1px solid var(--hair)}
 .spec .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,4vw,56px)}
 @media(max-width:760px){.spec .cols{grid-template-columns:1fr}}
@@ -143,7 +139,7 @@ footer .fin{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;a
 .config{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:-2px 0 20px}
 
 /* palette switch — concept chrome, not part of the deliverable */
-.palette-switch{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;align-items:center;gap:10px;
+.palette-switch{position:fixed;left:18px;bottom:18px;z-index:60;display:flex;align-items:center;gap:10px;
   background:rgba(255,255,255,.94);border:1px solid var(--hair);border-radius:999px;padding:7px 12px;
   font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
   -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 8px 24px rgba(20,24,27,.10)}
@@ -153,7 +149,7 @@ footer .fin{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;a
 .palette-switch button:hover{transform:scale(1.08)}
 .palette-switch button.on{box-shadow:0 0 0 2px #fff,0 0 0 3px var(--ink)}
 body.no-chrome .palette-switch{display:none}
-@media(max-width:820px){.palette-switch{right:12px;bottom:12px;padding:6px 10px;gap:8px}}
+@media(max-width:820px){.palette-switch{left:12px;bottom:12px;padding:6px 10px;gap:8px}}
 
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(22px,4vw,52px);margin-top:38px}
 .step .num{display:block;font-size:11px;letter-spacing:.2em;color:var(--bronze);margin-bottom:10px}
@@ -167,6 +163,40 @@ body.no-chrome .palette-switch{display:none}
 .hero h1,.hero p{text-shadow:0 1px 18px rgba(20,24,27,.35)}
 .hero .btn{border-color:rgba(251,247,242,.72);color:#FBF7F2;background:rgba(20,24,27,.10)}
 .hero .btn:hover{background:#FBF7F2;color:var(--ink);border-color:#FBF7F2}
+
+/* CTA band */
+.ctaband{background:var(--bone);border-top:1px solid var(--hair)}
+.ctaband-inner{display:grid;grid-template-columns:1.5fr auto;gap:clamp(24px,4vw,56px);align-items:center}
+.ctaband h2{font-size:clamp(24px,3vw,36px);margin:6px 0 10px}
+.ctaband p{color:var(--muted);max-width:56ch;margin:0;font-size:14px}
+.ctaband-actions{display:flex;flex-direction:column;gap:10px;min-width:238px}
+@media(max-width:820px){.ctaband-inner{grid-template-columns:1fr}.ctaband-actions{flex-direction:row;flex-wrap:wrap}}
+
+/* Concept notes — deliberately a different visual layer */
+.notes{background:var(--ink);color:#EFE6D9}
+.notes .eyebrow{color:#B9AE9E}
+.notes h2,.notes h3{color:#FBF7F2}
+.notes .cap{color:rgba(239,230,217,.74)}
+.notes .ul-list{color:rgba(239,230,217,.86)}
+.notes .ul-list li:before{background:#B9AE9E}
+.notes .typesample{color:#FBF7F2}
+.notes .typesample small{color:rgba(239,230,217,.58)}
+.notes .pal i{border-color:rgba(239,230,217,.28)}
+.notes-tag{display:inline-block;border:1px solid rgba(239,230,217,.34);border-radius:999px;padding:7px 15px;
+  font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#FBF7F2;background:rgba(239,230,217,.05)}
+.note-mobile{display:grid;grid-template-columns:auto 1fr;gap:clamp(22px,4vw,56px);align-items:center;margin-top:46px;
+  padding-top:42px;border-top:1px dashed rgba(239,230,217,.22)}
+.note-mobile h3{font-family:var(--serif);font-weight:300;font-size:24px;margin:6px 0 8px}
+.notes .phone{box-shadow:0 24px 56px rgba(0,0,0,.46)}
+.notes .compare{background:#22252a}
+.notes .ba{padding-top:42px;border-top:1px dashed rgba(239,230,217,.22)}
+@media(max-width:820px){.note-mobile{grid-template-columns:1fr}}
+
+.proof{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:40px;padding-top:42px;border-top:1px dashed rgba(239,230,217,.22)}
+.proof figure{margin:0}
+.proof img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:#22252a}
+.proof figcaption{font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:rgba(239,230,217,.62);margin-top:9px}
+@media(max-width:820px){.proof{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
@@ -329,21 +359,18 @@ body.no-chrome .palette-switch{display:none}
   </div>
 </section>
 
-<section style="background:var(--bone-2)">
-  <div class="wrap phones">
-    <div class="phone">
-      <div class="notch"></div>
-      <img src="assets/mobile-390.webp" alt="Product page rendered at 318 px" loading="lazy" width="636" height="1280">
-    </div>
-    <div class="phone-note">
-      <p class="eyebrow">On site</p>
-      <h2>Specified where the light will hang.</h2>
-      <p style="color:var(--muted)">Most decisions are made in the room, with a phone in one hand. Dimensions, lead time and finish stay on the first screen, so a fixture can be checked against a ceiling height without opening a document.</p>
-      <ul class="ul-list">
-        <li>One image per screen at 4:5 — the fixture is never cropped through the product</li>
-        <li>Lead time beside the price, not inside an accordion</li>
-        <li>Finish and length one tap from the photograph</li>
-      </ul>
+<section class="ctaband">
+  <div class="wrap">
+    <div class="ctaband-inner">
+      <div>
+        <p class="eyebrow">Project quantities</p>
+        <h2>Working to a schedule?</h2>
+        <p>Send the model, finish, length, quantity and delivery address. We return a firm price and a production slot, usually within two working days.</p>
+      </div>
+      <div class="ctaband-actions">
+        <a class="btn" href="mailto:enquiries@skychan.example?subject=Quotation%20request">Request a quote</a>
+        <a class="btn" href="mailto:enquiries@skychan.example?subject=Specification%20pack">Request the specification pack</a>
+      </div>
     </div>
   </div>
 </section>
@@ -367,7 +394,8 @@ body.no-chrome .palette-switch{display:none}
 
 <section class="notes" id="notes">
   <div class="wrap">
-    <p class="eyebrow">For review — removed before launch</p>
+    <span class="notes-tag">Concept notes · not part of the site</span>
+    <p class="eyebrow" style="margin-top:18px">For review — removed before launch</p>
     <h2 style="font-size:clamp(22px,2.4vw,30px);margin:4px 0 8px">Concept notes</h2>
     <p class="cap" style="max-width:80ch">The palette switch and this block are presentation devices; everything above is the site as it would be delivered. Cart, checkout, payment, search and account pages are platform features and are not designed in this concept — the product page stops at the enquiry.</p>
 
@@ -399,28 +427,30 @@ body.no-chrome .palette-switch{display:none}
       </div>
     </div>
 
-    <div class="ba" style="margin-top:36px">
-      <div>
-        <div class="compare">
-          <img class="before" src="assets/pendant-before.webp" alt="Workshop photograph of the pendant as supplied">
-          <img class="after" src="assets/pendant-hero.webp" alt="Catalogue image of the pendant">
-          <div class="handle"></div>
-          <span class="lab l">Supplied</span><span class="lab r">Delivered</span>
-          <input type="range" min="0" max="100" value="52" aria-label="Compare supplied and delivered image — pendant">
-        </div>
-        <p class="cap">Series 01 — background and light spill corrected; the fixture itself is untouched.</p>
+    <div class="note-mobile">
+      <div class="phone">
+        <div class="notch"></div>
+        <img src="assets/mobile-390.webp" alt="Product page rendered at 318 px" loading="lazy" width="636" height="1280">
       </div>
       <div>
-        <div class="compare">
-          <img class="before" src="assets/sconce-before.webp" alt="Workshop photograph of the sconce as supplied">
-          <img class="after" src="assets/sconce-hero.webp" alt="Catalogue image of the sconce">
-          <div class="handle"></div>
-          <span class="lab l">Supplied</span><span class="lab r">Delivered</span>
-          <input type="range" min="0" max="100" value="52" aria-label="Compare supplied and delivered image — sconce">
-        </div>
-        <p class="cap">Series 02 — wallpaper removed, glass glow kept; finish colour corrected, never re-imagined.</p>
+        <p class="eyebrow">Mobile — presentation device</p>
+        <h3>The same page at 318&nbsp;px</h3>
+        <p class="cap">This frame does not exist on a live store: it is the product page captured at phone width, so the layout can be judged without opening the link on a handset.</p>
+        <ul class="ul-list">
+          <li>One image per screen at 4:5 — the fixture is never cropped through the product</li>
+          <li>Lead time beside the price, not inside an accordion</li>
+          <li>Finish and length one tap from the photograph</li>
+        </ul>
       </div>
     </div>
+
+    <div class="proof">
+      <figure><img src="assets/pendant-before.webp" alt="Series 01 as photographed in the workshop"><figcaption>Series 01 — supplied</figcaption></figure>
+      <figure><img src="assets/pendant-hero.webp" alt="Series 01 as delivered for the catalogue"><figcaption>Series 01 — delivered</figcaption></figure>
+      <figure><img src="assets/sconce-before.webp" alt="Series 02 as photographed on site"><figcaption>Series 02 — supplied</figcaption></figure>
+      <figure><img src="assets/sconce-hero.webp" alt="Series 02 as delivered for the catalogue"><figcaption>Series 02 — delivered</figcaption></figure>
+    </div>
+    <p class="cap" style="max-width:92ch;margin-top:18px">Backgrounds, light spill and colour balance are corrected; the fixtures are not redrawn or re-rendered. Where a finish reads differently under workshop light it is matched to a physical sample rather than invented. The two pairs are shown side by side because the framing and camera angle differ between the supplied photographs.</p>
   </div>
 </section>
 
