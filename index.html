@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Skychan Lighting — concept &amp; retouch demo</title>
+<title>Skychan — made-to-order architectural lighting</title>
+<meta name="description" content="Pendants, sconces and linear systems in solid brass and blackened steel, made to order in Hong Kong. Finish, length and lead time set per order.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
@@ -52,7 +53,7 @@ header{position:sticky;top:0;z-index:30;background:var(--header-bg);backdrop-fil
 @media(max-width:820px){.nav ul{display:none}.nav{grid-template-columns:1fr auto}.wordmark{font-size:20px;letter-spacing:.26em}}
 .hero{position:relative;min-height:clamp(520px,78vh,760px);display:grid;align-items:end;overflow:hidden;background:#D8D2C8}
 .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
-.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,29,32,.18) 0%,rgba(26,29,32,0) 38%,rgba(26,29,32,.55) 100%)}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(26,29,32,.58) 0%,rgba(26,29,32,.26) 46%,rgba(26,29,32,0) 72%),linear-gradient(180deg,rgba(26,29,32,.14) 0%,rgba(26,29,32,0) 38%,rgba(26,29,32,.55) 100%)}
 .hero .inner{position:relative;z-index:2;padding:0 var(--pad) clamp(38px,7vh,74px);color:#FBF7F2;max-width:820px}
 .hero h1{font-size:clamp(38px,6.2vw,74px);line-height:1.03;margin-bottom:18px}
 .hero p{max-width:44ch;color:#EDE4D8;margin:0 0 26px}
@@ -153,6 +154,19 @@ footer .fin{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;a
 .palette-switch button.on{box-shadow:0 0 0 2px #fff,0 0 0 3px var(--ink)}
 body.no-chrome .palette-switch{display:none}
 @media(max-width:820px){.palette-switch{right:12px;bottom:12px;padding:6px 10px;gap:8px}}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(22px,4vw,52px);margin-top:38px}
+.step .num{display:block;font-size:11px;letter-spacing:.2em;color:var(--bronze);margin-bottom:10px}
+.step h3{font-size:22px;margin-bottom:10px;font-family:var(--serif);font-weight:300}
+.step p{font-size:14px;color:var(--muted);margin:0}
+.notes{background:var(--bone-2);border-top:1px solid var(--hair)}
+.note-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,4vw,56px);margin-top:24px}
+@media(max-width:820px){.steps{grid-template-columns:1fr}.note-cols{grid-template-columns:1fr}}
+
+.hero .hero-eyebrow{color:#FBF7F2;max-width:none;opacity:.95;text-shadow:0 1px 14px rgba(20,24,27,.6)}
+.hero h1,.hero p{text-shadow:0 1px 18px rgba(20,24,27,.35)}
+.hero .btn{border-color:rgba(251,247,242,.72);color:#FBF7F2;background:rgba(20,24,27,.10)}
+.hero .btn:hover{background:#FBF7F2;color:var(--ink);border-color:#FBF7F2}
 </style>
 </head>
 <body>
@@ -163,8 +177,8 @@ body.no-chrome .palette-switch{display:none}
   <div class="wrap nav">
     <ul>
       <li><a href="#collection">Lighting</a></li>
-      <li><a href="#pdp">Products</a></li>
-      <li><a href="#retouch">Photography</a></li>
+      <li><a href="#process">Made to order</a></li>
+      <li><a href="#pdp">Series 01</a></li>
     </ul>
     <div class="wordmark">Skychan</div>
     <ul class="right">
@@ -177,17 +191,18 @@ body.no-chrome .palette-switch{display:none}
 <div class="hero">
   <img src="assets/pendant-hero-wide.webp" alt="Linear pendant light suspended in a quiet interior">
   <div class="inner">
-    <p class="eyebrow" style="color:#E8DFD4">Series 01 — Architectural lighting</p>
-    <h1>Light that is built<br>into the room.</h1>
-    <p>Solid brass and blackened steel, assembled to order in Hong Kong. One piece or forty — the same bench, the same hands.</p>
+    <p class="eyebrow hero-eyebrow">Architectural lighting · Hong Kong</p>
+    <h1>Light built into<br>the room.</h1>
+    <p>Pendants, sconces and linear systems in solid brass and blackened steel, produced to order. One piece for a residence, forty for a hotel — same bench, same finish, same tolerance.</p>
     <a class="btn" href="#collection">View the collection</a>
+    <a class="btn" href="mailto:enquiries@skychan.example?subject=Specification%20pack" style="margin-left:10px">Request the specification pack</a>
   </div>
 </div>
 
 <div class="strip">
-  <div><strong>Made to order</strong><span>From a single piece · 4–6 weeks</span></div>
-  <div><strong>Solid brass &amp; steel</strong><span>Hand-finished, serviceable, repairable</span></div>
-  <div><strong>Worldwide</strong><span>Project packing, freight quoted per order</span></div>
+  <div><strong>Made to order</strong><span>From one piece · 4–6 weeks at the bench</span></div>
+  <div><strong>Brass and steel</strong><span>Hand-finished, serviceable, repairable</span></div>
+  <div><strong>Worldwide</strong><span>Crated for project freight, quoted per order</span></div>
 </div>
 
 <section id="collection">
@@ -195,66 +210,62 @@ body.no-chrome .palette-switch{display:none}
     <div class="shead">
       <div>
         <p class="eyebrow">The collection</p>
-        <h2>Two forms, one language</h2>
+        <h2>Two families, one language</h2>
       </div>
-      <p>Every fixture is produced to order. Finishes and lengths are chosen at the bench, so the catalogue shows the family, not a stock list.</p>
+      <p>Every fixture is made to order, so the catalogue shows families rather than a stock list. Finish, length and mounting are settled per order; sizes between the standard range are made to measure.</p>
     </div>
     <div class="grid">
       <article class="card">
         <figure><span class="tag">Made to order</span><img src="assets/pendant-square.webp" alt="Linear pendant in blackened steel with amber diffuser"></figure>
         <h3><a href="#pdp">Series 01 — Linear Pendant</a></h3>
-        <p class="sub">Blackened steel · amber diffuser · 900 / 1200 / 1500 mm</p>
+        <p class="sub">Blackened steel · amber diffuser · 900 / 1200 / 1500 mm · 2 × E27</p>
       </article>
       <article class="card">
         <figure><span class="tag">Made to order</span><img src="assets/sconce-square.webp" alt="Fluted glass wall sconce in aged brass"></figure>
         <h3><a href="#pdp">Series 02 — Fluted Wall Light</a></h3>
-        <p class="sub">Aged brass · fluted glass · fixed or articulated arm</p>
+        <p class="sub">Aged brass · fluted glass · fixed or articulated arm · IP20</p>
       </article>
     </div>
   </div>
 </section>
 
-<section id="retouch" style="background:var(--bone-2)">
+<section id="process" style="background:var(--bone-2)">
   <div class="wrap">
     <div class="shead">
       <div>
-        <p class="eyebrow">Photography</p>
-        <h2>From phone photo to catalogue image</h2>
+        <p class="eyebrow">Ordering</p>
+        <h2>Specify, produce, ship.</h2>
       </div>
-      <p>Both source images were shot on a phone — one on a patterned wall, one in the workshop. Drag each image to compare.</p>
+      <p>Project quantities are not ordered through a cart. One process covers a single pendant for a residence and forty for a hotel — the difference is only the schedule.</p>
     </div>
 
-    <div class="ba">
-      <div>
-        <div class="compare" id="cmp1">
-          <img class="before" src="assets/pendant-before.webp" alt="Original phone photo of the pendant in the workshop">
-          <img class="after" src="assets/pendant-hero.webp" alt="Retouched catalogue image of the pendant">
-          <div class="handle"></div>
-          <span class="lab l">Before</span><span class="lab r">After</span>
-          <input type="range" min="0" max="100" value="52" aria-label="Compare before and after — pendant">
-        </div>
-        <p class="cap">Series 01 — pendant. Environment replaced, product untouched: body, diffuser, yokes and cable heights are the originals.</p>
+    <div class="steps">
+      <div class="step">
+        <span class="num">01</span>
+        <h3>Specify</h3>
+        <p>Send the schedule: model, finish, length, quantity and the delivery address. We return a firm price and a production slot, usually within two working days.</p>
       </div>
-      <div>
-        <div class="compare" id="cmp2">
-          <img class="before" src="assets/sconce-before.webp" alt="Original phone photo of the sconce on a patterned wall">
-          <img class="after" src="assets/sconce-hero.webp" alt="Retouched catalogue image of the sconce">
-          <div class="handle"></div>
-          <span class="lab l">Before</span><span class="lab r">After</span>
-          <input type="range" min="0" max="100" value="52" aria-label="Compare before and after — sconce">
-        </div>
-        <p class="cap">Series 02 — wall light. Wallpaper removed, light spill cleaned, glass glow kept. Finish colour is retouched, never re-imagined.</p>
+      <div class="step">
+        <span class="num">02</span>
+        <h3>Produce</h3>
+        <p>Each fixture is cut, assembled and finished at the bench in Hong Kong — four to six weeks from a confirmed order, which is also the lead time shown on every product page.</p>
+      </div>
+      <div class="step">
+        <span class="num">03</span>
+        <h3>Ship</h3>
+        <p>Pieces are packed in purpose-made crates. Delivery in Hong Kong is local; overseas shipments go by air or sea and freight is quoted per consignment, in HKD or USD.</p>
       </div>
     </div>
-    <p class="cap" style="margin-top:26px;max-width:78ch"><strong>Rule we hold:</strong> the fixture itself is never generated. Backgrounds, light spill and colour balance are corrected; scene imagery for banners is built separately and labelled as visualisation. Anything that changes a dimension, a finish or a detail would be a misrepresentation — those go to a real shoot instead.</p>
+
+    <p class="cap" style="margin-top:34px;max-width:78ch">Quantities above a single piece are priced against the schedule rather than the list price, because finishing time and packing change with volume. Ask for a quotation before specifying project quantities.</p>
   </div>
 </section>
 
 <section id="pdp">
   <div class="wrap">
     <div class="shead">
-      <div><p class="eyebrow">Product page</p><h2>Series 01 — Linear Pendant</h2></div>
-      <p>Made to order, so the page leads with lead time and specification rather than a stock counter.</p>
+      <div><p class="eyebrow">Series 01</p><h2>Linear Pendant</h2></div>
+      <p>Everything needed to specify the piece is here: finish, length, lead time and the full specification. The figure below is the list price for a single fitting.</p>
     </div>
 
     <div class="pdp">
@@ -270,7 +281,7 @@ body.no-chrome .palette-switch{display:none}
       <div class="info">
         <p class="eyebrow">Series 01 · Suspended</p>
         <h2>Linear Pendant</h2>
-        <div class="price"><b id="pdpPrice">HK$ 12,800</b> · exclusive of freight · <span style="color:var(--bronze)">price on application for project quantities</span></div>
+        <div class="price"><b id="pdpPrice">HK$ 12,800</b> · exclusive of freight · <span style="color:var(--bronze)">project quantities quoted on application</span></div>
 
         <div class="config" id="pdpConfig">Blackened steel · 1200 mm · qty 1</div>
 
@@ -299,17 +310,16 @@ body.no-chrome .palette-switch{display:none}
         </div>
 
         <a class="atc" id="enquire" href="mailto:enquiries@skychan.example?subject=Enquiry" style="display:block;text-align:center;text-decoration:none">Enquire about this piece</a>
-        <p class="note"><span class="dot"></span>Cart, checkout and payment are built on the platform — this concept covers design and content only.</p>
 
-        <p class="note"><span class="dot"></span>Made to order in Hong Kong. One piece minimum, no stock holding.</p>
-        <p class="note"><span class="dot"></span>Single payment at checkout; production slot confirmed within 2 working days.</p>
+        <p class="note"><span class="dot"></span>Made to order in Hong Kong — one piece minimum, nothing held in stock.</p>
+        <p class="note"><span class="dot"></span>Paid in full at order; the production slot is confirmed within two working days.</p>
         <p class="note" style="margin-bottom:22px"><span class="dot"></span>Freight quoted separately by destination — HKD or USD.</p>
 
         <details open><summary>Dimensions &amp; specification <span>+</span></summary>
           <p>L 1200 × Ø 120 mm · body in 2 mm blackened steel · amber polycarbonate diffuser · 2 × E27, 12 W max · 2 m braided suspension, canopy included · IP20 · 4.8 kg.</p>
         </details>
         <details><summary>Lead time &amp; delivery <span>+</span></summary>
-          <p>Produced to order in 4–6 weeks, then packed in a custom crate. Local delivery in Hong Kong; overseas shipping quoted per order by air or sea.</p>
+          <p>Four to six weeks from a confirmed order, then crated for transport. Delivery in Hong Kong is local; overseas shipments go by air or sea, quoted per consignment.</p>
         </details>
         <details><summary>Finishes &amp; care <span>+</span></summary>
           <p>Blackened steel, aged brass or pale bronze — unlacquered, so the surface patinates. Wipe with a dry cloth; brass may be re-polished at the workshop.</p>
@@ -326,13 +336,13 @@ body.no-chrome .palette-switch{display:none}
       <img src="assets/mobile-390.webp" alt="Product page rendered at 318 px" loading="lazy" width="636" height="1280">
     </div>
     <div class="phone-note">
-      <p class="eyebrow">Mobile first</p>
-      <h2>The same page, at 390&nbsp;px</h2>
-      <p style="color:var(--muted)">Most lighting enquiries arrive on a phone, often on site. The layout keeps the fixture large, the lead time visible and the specification one tap away — no carousel of empty frames.</p>
+      <p class="eyebrow">On site</p>
+      <h2>Specified where the light will hang.</h2>
+      <p style="color:var(--muted)">Most decisions are made in the room, with a phone in one hand. Dimensions, lead time and finish stay on the first screen, so a fixture can be checked against a ceiling height without opening a document.</p>
       <ul class="ul-list">
-        <li>One hero image per screen, 4:5, never cropped through the product</li>
-        <li>Lead time next to the price, not buried in an accordion</li>
-        <li>Gallery + variants reachable with a thumb</li>
+        <li>One image per screen at 4:5 — the fixture is never cropped through the product</li>
+        <li>Lead time beside the price, not inside an accordion</li>
+        <li>Finish and length one tap from the photograph</li>
       </ul>
     </div>
   </div>
@@ -341,30 +351,75 @@ body.no-chrome .palette-switch{display:none}
 <section class="spec">
   <div class="wrap cols">
     <div>
-      <p class="eyebrow">Palette — three options</p>
-      <div class="pal">
-        <i style="background:var(--bone)" title="Bone"></i>
-        <i style="background:var(--bone-2)" title="Bone 2"></i>
-        <i style="background:var(--hair)" title="Hairline"></i>
-        <i style="background:var(--bronze)" title="Accent"></i>
-        <i style="background:var(--muted)" title="Muted"></i>
-        <i style="background:var(--ink)" title="Ink"></i>
+      <p class="eyebrow">Finishes</p>
+      <p>Blackened steel, aged brass and pale bronze, left unlacquered so the surface darkens and settles with the room. Physical samples are sent on request — the colour on screen is indicative only.</p>
+    </div>
+    <div>
+      <p class="eyebrow">Lead time</p>
+      <p>Four to six weeks from a confirmed order, then crating. Overseas transit depends on route, and freight is quoted with the consignment rather than built into the list price.</p>
+    </div>
+    <div>
+      <p class="eyebrow">Trade and projects</p>
+      <p>Designers, architects and contractors order against a schedule. The list price applies to one piece; quantities above that are quoted per order, against finish and delivery date.</p>
+    </div>
+  </div>
+</section>
+
+<section class="notes" id="notes">
+  <div class="wrap">
+    <p class="eyebrow">For review — removed before launch</p>
+    <h2 style="font-size:clamp(22px,2.4vw,30px);margin:4px 0 8px">Concept notes</h2>
+    <p class="cap" style="max-width:80ch">The palette switch and this block are presentation devices; everything above is the site as it would be delivered. Cart, checkout, payment, search and account pages are platform features and are not designed in this concept — the product page stops at the enquiry.</p>
+
+    <div class="note-cols">
+      <div>
+        <p class="eyebrow">Palette — three options</p>
+        <div class="pal">
+          <i style="background:var(--bone)" title="Ground"></i>
+          <i style="background:var(--bone-2)" title="Ground 2"></i>
+          <i style="background:var(--hair)" title="Hairline"></i>
+          <i style="background:var(--bronze)" title="Accent"></i>
+          <i style="background:var(--muted)" title="Body text"></i>
+          <i style="background:var(--ink)" title="Ink"></i>
+        </div>
+        <p class="cap" id="palCap">Contrast is measured at runtime.</p>
       </div>
-      <p class="cap" id="palCap">Warm neutral ground, one metal accent. All three palettes are measured for contrast at runtime.</p>
+      <div>
+        <p class="eyebrow">Typography</p>
+        <div class="typesample" style="font-size:28px">Cormorant Garamond<small>Display — headings and wordmark</small></div>
+        <div class="typesample" style="font-family:var(--sans);font-size:14px;letter-spacing:.16em;text-transform:uppercase">Jost — labels and UI<small>Body 15px · labels 11px · tracking .16em</small></div>
+      </div>
+      <div>
+        <p class="eyebrow">Placeholders to replace</p>
+        <ul class="ul-list">
+          <li>Product names, specifications and the HK$12,800 list price</li>
+          <li>Enquiry email and phone in the footer and in the two enquiry links</li>
+          <li>Two families shown — the catalogue runs to 50 SKUs</li>
+        </ul>
+      </div>
     </div>
-    <div>
-      <p class="eyebrow">Typography</p>
-      <div class="typesample">Cormorant Garamond<small>Display · 300 weight · headings &amp; wordmark</small></div>
-      <div class="typesample" style="font-family:var(--sans);font-size:16px;letter-spacing:.16em;text-transform:uppercase">Jost — labels &amp; UI<small>Body 15px · labels 11px · tracking .16em</small></div>
-    </div>
-    <div>
-      <p class="eyebrow">What this page proves</p>
-      <ul class="ul-list">
-        <li>Retouch pipeline on two real phone photos</li>
-        <li>Catalogue, PDP and mobile patterns at reference quality</li>
-        <li>Made-to-order model expressed in the UI (lead time, one-off payment)</li>
-        <li>Performance budget: no carousel libraries, no app scripts, one font pair</li>
-      </ul>
+
+    <div class="ba" style="margin-top:36px">
+      <div>
+        <div class="compare">
+          <img class="before" src="assets/pendant-before.webp" alt="Workshop photograph of the pendant as supplied">
+          <img class="after" src="assets/pendant-hero.webp" alt="Catalogue image of the pendant">
+          <div class="handle"></div>
+          <span class="lab l">Supplied</span><span class="lab r">Delivered</span>
+          <input type="range" min="0" max="100" value="52" aria-label="Compare supplied and delivered image — pendant">
+        </div>
+        <p class="cap">Series 01 — background and light spill corrected; the fixture itself is untouched.</p>
+      </div>
+      <div>
+        <div class="compare">
+          <img class="before" src="assets/sconce-before.webp" alt="Workshop photograph of the sconce as supplied">
+          <img class="after" src="assets/sconce-hero.webp" alt="Catalogue image of the sconce">
+          <div class="handle"></div>
+          <span class="lab l">Supplied</span><span class="lab r">Delivered</span>
+          <input type="range" min="0" max="100" value="52" aria-label="Compare supplied and delivered image — sconce">
+        </div>
+        <p class="cap">Series 02 — wallpaper removed, glass glow kept; finish colour corrected, never re-imagined.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -373,12 +428,12 @@ body.no-chrome .palette-switch{display:none}
   <div class="wrap fin">
     <div>
       <div class="wordmark" style="font-size:18px;letter-spacing:.3em">Skychan</div>
-      <div class="placeholder" style="margin-top:10px">Concept &amp; retouch demo · placeholder brand name</div>
-      <div class="placeholder" style="margin-top:6px">Concept preview — not a live store · cart, checkout and payment are platform features</div>
+      <div class="placeholder" style="margin-top:10px">Made-to-order lighting · Hong Kong</div>
+      <div class="placeholder" style="margin-top:6px">Concept preview — not a live store</div>
     </div>
     <div style="text-align:right">
-      <div>Images retouched from client-supplied phone photography.</div>
-      <div>Finish and colour shown are indicative — confirm against physical sample.</div>
+      <div>Enquiries — [email] · [phone]</div>
+      <div>Finishes and colour shown are indicative; confirm against a physical sample.</div>
     </div>
   </div>
 </footer>
