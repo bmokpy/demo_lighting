@@ -10,7 +10,25 @@
 <style>
 :root{
   --bone:#F4EFEA; --bone-2:#EFE8E0; --ink:#1A1D20; --bronze:#8A6E4E; --bronze-soft:#9A7D5F;
-  --hair:#DFD6CA; --muted:#6E6259;
+  --hair:#DFD6CA; --muted:#6E6259; --header-bg:rgba(244,239,234,.94);
+}
+
+/* Palette A — warm bone + bronze (default) */
+:root, :root[data-palette="a"]{
+  --bone:#F4EFEA; --bone-2:#EFE8E0; --hair:#DFD6CA; --bronze:#7E6343; --bronze-soft:#9A7D5F;
+  --muted:#6E6259; --ink:#1A1D20; --header-bg:rgba(244,239,234,.94);
+}
+/* Palette B — cool stone + brushed nickel */
+:root[data-palette="b"]{
+  --bone:#F1F1EF; --bone-2:#E7E8E6; --hair:#D1D3D0; --bronze:#55646B; --bronze-soft:#71838B;
+  --muted:#59636A; --ink:#14181B; --header-bg:rgba(241,241,239,.94);
+}
+/* Palette C — travertine + clay */
+:root[data-palette="c"]{
+  --bone:#F6F1E8; --bone-2:#EDE4D6; --hair:#DACBB6; --bronze:#8D5133; --bronze-soft:#A97052;
+  --muted:#695A4B; --ink:#1C1A17; --header-bg:rgba(246,241,232,.94);
+}
+:root{
   --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
   --sans:"Jost","Helvetica Neue",Arial,sans-serif;
   --pad:clamp(20px,5vw,72px);
@@ -26,7 +44,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:300;margin:0;letter-spacing:.01em}
 .btn{display:inline-block;border:1px solid var(--ink);padding:14px 30px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;transition:.25s;background:none;cursor:pointer;font-family:var(--sans)}
 .btn:hover{background:var(--ink);color:var(--bone)}
 .topbar{background:var(--ink);color:#E8DFD4;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;text-align:center;padding:9px 12px}
-header{position:sticky;top:0;z-index:30;background:rgba(244,239,234,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--hair)}
+header{position:sticky;top:0;z-index:30;background:var(--header-bg);backdrop-filter:blur(10px);border-bottom:1px solid var(--hair)}
 .nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:76px}
 .nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;font-size:11px;letter-spacing:.16em;text-transform:uppercase}
 .nav .right{justify-content:flex-end}
@@ -122,6 +140,19 @@ footer{border-top:1px solid var(--hair);padding:44px 0 60px;font-size:12.5px;col
 footer .fin{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
 .placeholder{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--bronze)}
 .config{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:-2px 0 20px}
+
+/* palette switch — concept chrome, not part of the deliverable */
+.palette-switch{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;align-items:center;gap:10px;
+  background:rgba(255,255,255,.94);border:1px solid var(--hair);border-radius:999px;padding:7px 12px;
+  font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 8px 24px rgba(20,24,27,.10)}
+.palette-switch b{font-weight:400}
+.palette-switch button{width:22px;height:22px;border-radius:50%;border:1px solid rgba(0,0,0,.12);cursor:pointer;
+  padding:0;font-size:0;transition:transform .2s,box-shadow .2s}
+.palette-switch button:hover{transform:scale(1.08)}
+.palette-switch button.on{box-shadow:0 0 0 2px #fff,0 0 0 3px var(--ink)}
+body.no-chrome .palette-switch{display:none}
+@media(max-width:820px){.palette-switch{right:12px;bottom:12px;padding:6px 10px;gap:8px}}
 </style>
 </head>
 <body>
@@ -310,16 +341,16 @@ footer .fin{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;a
 <section class="spec">
   <div class="wrap cols">
     <div>
-      <p class="eyebrow">Palette</p>
+      <p class="eyebrow">Palette — three options</p>
       <div class="pal">
-        <i style="background:#F4EFEA" title="Bone #F4EFEA"></i>
-        <i style="background:#EFE8E0" title="Bone 2 #EFE8E0"></i>
-        <i style="background:#DFD6CA" title="Hairline #DFD6CA"></i>
-        <i style="background:#8A6E4E" title="Bronze #8A6E4E"></i>
-        <i style="background:#6E6259" title="Muted #6E6259"></i>
-        <i style="background:#1A1D20" title="Ink #1A1D20"></i>
+        <i style="background:var(--bone)" title="Bone"></i>
+        <i style="background:var(--bone-2)" title="Bone 2"></i>
+        <i style="background:var(--hair)" title="Hairline"></i>
+        <i style="background:var(--bronze)" title="Accent"></i>
+        <i style="background:var(--muted)" title="Muted"></i>
+        <i style="background:var(--ink)" title="Ink"></i>
       </div>
-      <p class="cap">Warm neutral ground, one metal accent. Body text sits at #6E6259 on bone (4.9:1) and headings at ink (15:1) — the reference site's bronze-on-bone sat at 3.4:1 and failed AA.</p>
+      <p class="cap" id="palCap">Warm neutral ground, one metal accent. All three palettes are measured for contrast at runtime.</p>
     </div>
     <div>
       <p class="eyebrow">Typography</p>
@@ -438,6 +469,70 @@ document.querySelectorAll('.qty').forEach(function (q) {
 });
 
 refresh();
+</script>
+
+<div class="palette-switch" role="group" aria-label="Palette concept">
+  <b>Palette</b>
+  <button type="button" data-p="a" class="on" style="background:linear-gradient(135deg,#F4EFEA 50%,#7E6343 50%)" title="A — warm bone + bronze" aria-label="Palette A"></button>
+  <button type="button" data-p="b" style="background:linear-gradient(135deg,#F1F1EF 50%,#55646B 50%)" title="B — cool stone + nickel" aria-label="Palette B"></button>
+  <button type="button" data-p="c" style="background:linear-gradient(135deg,#F6F1E8 50%,#8D5133 50%)" title="C — travertine + clay" aria-label="Palette C"></button>
+</div>
+
+<script>
+/* ---- palette concept switch (demo chrome only) ---- */
+(function () {
+  var NAMES = { a: 'Warm bone + bronze', b: 'Cool stone + nickel', c: 'Travertine + clay' };
+  var MOBILE = { a: 'assets/mobile-390.webp', b: 'assets/mobile-390-b.webp', c: 'assets/mobile-390-c.webp' };
+  var root = document.documentElement;
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('.palette-switch button'));
+  var params = new URLSearchParams(location.search);
+  if (params.get('capture') === '1') document.body.classList.add('no-chrome');
+
+  function hex(v) { return (v || '').trim().toUpperCase(); }
+  function lum(h) {
+    h = h.replace('#', '');
+    var ch = [0, 2, 4].map(function (i) { return parseInt(h.substr(i, 2), 16) / 255; });
+    var f = function (c) { return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); };
+    return 0.2126 * f(ch[0]) + 0.7152 * f(ch[1]) + 0.0722 * f(ch[2]);
+  }
+  function ratio(a, b) {
+    var la = lum(a), lb = lum(b), hi = Math.max(la, lb), lo = Math.min(la, lb);
+    return ((hi + 0.05) / (lo + 0.05)).toFixed(1);
+  }
+
+  function apply(name, push) {
+    if (!NAMES[name]) name = 'a';
+    root.setAttribute('data-palette', name);
+    buttons.forEach(function (b) { b.classList.toggle('on', b.dataset.p === name); });
+    var cs = getComputedStyle(root);
+    var bone = hex(cs.getPropertyValue('--bone'));
+    var muted = hex(cs.getPropertyValue('--muted'));
+    var ink = hex(cs.getPropertyValue('--ink'));
+    var accent = hex(cs.getPropertyValue('--bronze'));
+    var cap = document.getElementById('palCap');
+    if (cap) {
+      cap.textContent = NAMES[name] + ' — ground ' + bone + ', body text ' + muted + ' at ' +
+        ratio(muted, bone) + ':1, headings ' + ratio(ink, bone) + ':1, accent ' + ratio(accent, bone) +
+        ':1. All three palettes clear AA for body and accent text; the reference site\'s bronze-on-bone sat at 3.4:1 and failed.';
+    }
+    var phone = document.querySelector('.phone img');
+    if (phone && MOBILE[name]) {
+      var want = MOBILE[name].split('/').pop();
+      if (phone.getAttribute('src').split('/').pop() !== want) phone.src = MOBILE[name];
+    }
+    if (push) {
+      var q = new URLSearchParams(location.search);
+      q.set('palette', name);
+      history.replaceState(null, '', location.pathname + '?' + q.toString() + location.hash);
+    }
+  }
+
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () { apply(b.dataset.p, true); });
+  });
+
+  apply(params.get('palette') || 'a', false);
+})();
 </script>
 </body>
 </html>
